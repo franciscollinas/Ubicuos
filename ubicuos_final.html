@@ -17,6 +17,7 @@
 <meta name="twitter:title" content="UBICUOS — En todas partes. Todo el tiempo.">
 <meta name="twitter:description" content="Transformación digital para instituciones educativas y negocios del Atlántico. Sitios web premium, Google Workspace, matrículas online.">
 <link rel="canonical" href="https://ubicuos.co">
+<link rel="icon" type="image/png" href="/favicon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,21 +92,19 @@ body::before{
 /* ─── NAV ─── */
 nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
-  padding:20px 60px;
-  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 60px;
+  display:flex;align-items:center;justify-content:flex-start;gap:40px;
   backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   background:rgba(6,15,36,0.7);
   border-bottom:1px solid var(--glass-border);
   transition:all .3s ease;
 }
-nav.scrolled{padding:14px 60px;background:rgba(6,15,36,0.92)}
-.nav-logo{
-  font-size:24px;font-weight:800;letter-spacing:-0.5px;
+nav.scrolled{padding:10px 60px;background:rgba(6,15,36,0.92)}
+.nav-logo{height:84px;width:auto;object-fit:contain;margin-left:180px}
+.nav-logo-text{display:none;font-size:24px;font-weight:800;letter-spacing:-0.5px;
   background:linear-gradient(135deg,#fff 30%,var(--blue2));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.nav-logo span{color:var(--blue);-webkit-text-fill-color:var(--blue)}
-.nav-links{display:flex;gap:36px;list-style:none}
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;gap:36px;list-style:none;margin-left:auto}
 .nav-links a{
   color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:500;
   transition:color .2s;letter-spacing:0.01em;
@@ -626,9 +625,11 @@ footer{
 @media(max-width:768px){
   nav{padding:14px 20px}
   nav.scrolled{padding:10px 20px}
+  .nav-logo{display:none}
+  .nav-logo-text{display:block}
   .nav-links{display:none}
   .nav-cta{display:none}
-  .nav-hamburger{display:flex}
+  .nav-hamburger{display:flex;margin-left:auto}
 
   section{padding:64px 20px}
   #hero{padding:100px 20px 60px;text-align:center;flex-direction:column;justify-content:flex-start;align-items:center;min-height:auto}
@@ -692,7 +693,7 @@ footer{
 /* ─── SMALL MOBILE 480px ─── */
 @media(max-width:480px){
   nav{padding:12px 16px}
-  .nav-logo{font-size:20px}
+  .nav-logo{height:34px}
   section{padding:56px 16px}
   #hero{padding:100px 16px 56px}
   h1{font-size:clamp(32px,11vw,44px)}
@@ -807,12 +808,7 @@ footer{
   gap:60px;padding-bottom:56px;
   border-bottom:1px solid rgba(255,255,255,0.07);
 }
-.footer-logo-new{
-  font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px;
-  background:linear-gradient(135deg,#fff 30%,var(--blue2));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  display:inline-block;
-}
+.footer-logo-new{height:120px;width:auto;display:inline-block;margin-bottom:8px}
 .footer-tagline{font-size:12px;font-weight:700;color:var(--blue2);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px}
 .footer-badge-edu{
   display:inline-flex;align-items:center;gap:6px;
@@ -1031,7 +1027,8 @@ a:focus-visible{
 
 <!-- NAV -->
 <nav id="nav" role="banner" aria-label="Navegación principal">
-  <div class="nav-logo">UBICUOS</div>
+  <img class="nav-logo" src="/logo.png" alt="UBICUOS">
+  <span class="nav-logo-text">UBICUOS</span>
   <ul class="nav-links" role="navigation" aria-label="Enlaces de navegación">
     <li><a href="#servicios">Servicios</a></li>
     <li><a href="#planes">Planes</a></li>
@@ -1222,7 +1219,7 @@ a:focus-visible{
     <div class="plan-card ministar reveal">
       <div class="plan-name">Ministar</div>
       <div class="plan-price"><span class="plan-desde">desde</span>$700K <span>COP</span></div>
-      <div class="plan-sub">Pago único · Presencia Educativa</div>
+      <div class="plan-sub">Presencia Educativa</div>
       <div class="plan-divider"></div>
       <ul class="plan-features">
         <li>Landing page institucional premium</li>
@@ -1239,7 +1236,7 @@ a:focus-visible{
       <div class="plan-popular">⭐ Más popular</div>
       <div class="plan-name">Pro</div>
       <div class="plan-price"><span class="plan-desde">desde</span>$1M <span>COP</span></div>
-      <div class="plan-sub">Todo incluido · Institución Digital</div>
+      <div class="plan-sub">Institución Digital</div>
       <div class="plan-divider"></div>
       <ul class="plan-features">
         <li>Todo del Plan 1 incluido</li>
@@ -1256,7 +1253,7 @@ a:focus-visible{
     <div class="plan-card enterprise reveal reveal-delay-2">
       <div class="plan-name">Enterprise</div>
       <div class="plan-price"><span class="plan-desde">desde</span>$2M <span>COP</span></div>
-      <div class="plan-sub">Personalizado · Ecosistema Educativo</div>
+      <div class="plan-sub">Ecosistema Educativo</div>
       <div class="plan-divider"></div>
       <ul class="plan-features">
         <li>Sitio web totalmente a medida</li>
@@ -1636,7 +1633,7 @@ a:focus-visible{
   <div class="footer-main">
     <!-- Brand column -->
     <div class="footer-brand-new">
-      <div class="footer-logo-new">UBICUOS</div>
+      <img class="footer-logo-new" src="/logo.png" alt="UBICUOS">
       <div class="footer-tagline">En todas partes. Todo el tiempo.</div>
       <div class="footer-badge-edu">🏫 Especialistas en Educación Digital</div>
       <p class="footer-desc-new">Transformamos instituciones educativas y negocios del Atlántico con presencia digital premium, accesible y funcional.</p>
