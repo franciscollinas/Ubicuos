@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UBICUOS — En todas partes. Todo el tiempo.</title>
+<meta name="description" content="UBICUOS transforma instituciones educativas y negocios del Atlántico con presencia digital premium: sitios web, Google Workspace, matrículas online y más. Desde Sabanalarga, Colombia.">
+<meta name="keywords" content="UBICUOS, desarrollo web, Sabanalarga, Atlántico, Colombia, sitios educativos, presencia digital, Google Workspace, matrículas online, transformación digital">
+<meta name="author" content="UBICUOS">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UBICUOS — En todas partes. Todo el tiempo.">
+<meta property="og:description" content="Transformación digital para instituciones educativas y negocios del Atlántico. Sitios web premium, Google Workspace, matrículas online.">
+<meta property="og:url" content="https://ubicuos.co">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UBICUOS — En todas partes. Todo el tiempo.">
+<meta name="twitter:description" content="Transformación digital para instituciones educativas y negocios del Atlántico. Sitios web premium, Google Workspace, matrículas online.">
+<link rel="canonical" href="https://ubicuos.co">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "UBICUOS",
+  "url": "https://ubicuos.co",
+  "description": "Transformación digital para instituciones educativas y negocios del Atlántico.",
+  "telephone": "+573046336897",
+  "email": "hola@ubicuos.co",
+  "areaServed": ["Sabanalarga, Atlántico", "Colombia"],
+  "foundingDate": "2021",
+  "founder": {
+    "@type": "Person",
+    "name": "Francisco Llinás Pisciotti"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Sabanalarga",
+    "addressRegion": "Atlántico",
+    "addressCountry": "CO"
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#155DFF;
+  --blue2:#00C2FF;
+  --dark:#081B3A;
+  --white:#FFFFFF;
+  --yellow:#FFD84D;
+  --green:#27D17F;
+  --dark2:#060F24;
+  --dark3:#0D2250;
+  --glass:rgba(255,255,255,0.05);
+  --glass-border:rgba(255,255,255,0.1);
+  --text-muted:rgba(255,255,255,0.55);
+  --radius:16px;
+  --radius-lg:24px;
+  --radius-xl:32px;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--dark2);
+  color:var(--white);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--dark2)}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px}
+
+/* ─── CURSOR GLOW ─── */
+.cursor-glow{
+  position:fixed;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(21,93,255,0.12) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);
+  transition:transform 0.1s ease;z-index:0;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;opacity:.4;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:20px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  background:rgba(6,15,36,0.7);
+  border-bottom:1px solid var(--glass-border);
+  transition:all .3s ease;
+}
+nav.scrolled{padding:14px 60px;background:rgba(6,15,36,0.92)}
+.nav-logo{
+  font-size:24px;font-weight:800;letter-spacing:-0.5px;
+  background:linear-gradient(135deg,#fff 30%,var(--blue2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-logo span{color:var(--blue);-webkit-text-fill-color:var(--blue)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:500;
+  transition:color .2s;letter-spacing:0.01em;
+}
+.nav-links a:hover{color:#fff}
+.nav-cta{
+  background:var(--blue);color:#fff;border:none;
+  padding:10px 24px;border-radius:50px;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .2s;font-family:inherit;
+  box-shadow:0 0 24px rgba(21,93,255,0.4);
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 0 32px rgba(21,93,255,0.6)}
+
+/* ─── HERO ─── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:140px 60px 80px;text-align:center;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%,rgba(21,93,255,0.25) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%,rgba(0,194,255,0.12) 0%,transparent 50%),
+    radial-gradient(ellipse 40% 30% at 90% 70%,rgba(39,209,127,0.08) 0%,transparent 50%);
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,black 30%,transparent 80%);
+}
+.hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(21,93,255,0.12);border:1px solid rgba(21,93,255,0.3);
+  padding:6px 16px 6px 10px;border-radius:50px;margin-bottom:32px;
+  font-size:13px;font-weight:600;color:var(--blue2);letter-spacing:0.02em;
+}
+.hero-badge-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 8px var(--green);animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.4)}}
+h1{
+  font-size:clamp(44px,7vw,88px);font-weight:800;line-height:1.05;
+  letter-spacing:-2px;margin-bottom:28px;
+}
+h1 .gradient-text{
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue2) 50%,#7EB3FF 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(16px,2vw,20px);color:var(--text-muted);
+  max-width:600px;margin:0 auto 48px;line-height:1.7;font-weight:400;
+}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  background:var(--blue);color:#fff;border:none;
+  padding:16px 36px;border-radius:50px;font-size:16px;font-weight:700;
+  cursor:pointer;transition:all .25s;font-family:inherit;
+  box-shadow:0 8px 32px rgba(21,93,255,0.45);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(21,93,255,0.6)}
+.btn-secondary{
+  background:var(--glass);color:#fff;
+  border:1px solid var(--glass-border);
+  padding:16px 36px;border-radius:50px;font-size:16px;font-weight:600;
+  cursor:pointer;transition:all .25s;font-family:inherit;
+  backdrop-filter:blur(10px);
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.1);transform:translateY(-2px)}
+
+/* ─── FLOATING MOCKUP ─── */
+.hero-mockup{
+  position:relative;z-index:2;margin-top:72px;
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.mockup-frame{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;padding:3px;
+  box-shadow:
+    0 40px 80px rgba(0,0,0,0.6),
+    0 0 0 1px rgba(255,255,255,0.05),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  max-width:900px;margin:0 auto;overflow:hidden;
+}
+.mockup-bar{
+  background:rgba(255,255,255,0.04);padding:12px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:center;gap:12px;
+}
+.dot-red,.dot-yellow,.dot-green{width:12px;height:12px;border-radius:50%}
+.dot-red{background:#FF5F57}.dot-yellow{background:#FEBC2E}.dot-green{background:#28C840}
+.url-bar{
+  flex:1;background:rgba(255,255,255,0.06);border-radius:8px;
+  padding:6px 16px;font-size:12px;color:var(--text-muted);font-family:monospace;
+}
+.mockup-screen{
+  background:linear-gradient(160deg,#0a1628 0%,#0e1f45 50%,#081320 100%);
+  padding:32px 36px;min-height:400px;
+}
+.mock-header{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;
+}
+.mock-title{font-size:22px;font-weight:700;letter-spacing:-0.5px}
+.mock-badge-green{
+  background:rgba(39,209,127,0.15);border:1px solid rgba(39,209,127,0.3);
+  color:var(--green);font-size:12px;font-weight:600;
+  padding:4px 14px;border-radius:50px;
+}
+.mock-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.mock-stat{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;padding:18px;transition:all .3s;
+}
+.mock-stat:hover{background:rgba(255,255,255,0.07);transform:translateY(-2px)}
+.mock-stat-label{font-size:11px;color:var(--text-muted);margin-bottom:8px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em}
+.mock-stat-val{font-size:24px;font-weight:800;letter-spacing:-1px}
+.mock-stat-val.blue{color:var(--blue2)}
+.mock-stat-val.green{color:var(--green)}
+.mock-stat-val.yellow{color:var(--yellow)}
+.mock-stat-val.white{color:#fff}
+.mock-progress-row{display:flex;flex-direction:column;gap:10px}
+.mock-prog-item{display:flex;align-items:center;gap:12px;font-size:12px}
+.mock-prog-label{color:var(--text-muted);width:140px;text-align:left;font-weight:500}
+.mock-prog-bar{flex:1;height:6px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden}
+.mock-prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.mock-prog-pct{color:#fff;font-weight:700;width:36px;text-align:right}
+
+/* ─── STATS STRIP ─── */
+#stats{
+  padding:48px 60px;
+  border-top:1px solid var(--glass-border);
+  border-bottom:1px solid var(--glass-border);
+  background:rgba(255,255,255,0.02);
+}
+.stats-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:40px;text-align:center;
+}
+.stat-item{}
+.stat-num{
+  font-size:clamp(36px,4vw,52px);font-weight:800;letter-spacing:-2px;
+  background:linear-gradient(135deg,#fff,var(--blue2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-label{font-size:14px;color:var(--text-muted);margin-top:6px;font-weight:500}
+
+/* ─── SECTION GENERIC ─── */
+section{padding:100px 60px;position:relative}
+.section-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;
+  color:var(--blue2);margin-bottom:20px;
+}
+.section-label::before{
+  content:'';display:block;width:20px;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--blue2));border-radius:1px;
+}
+h2{
+  font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-1.5px;
+  line-height:1.1;margin-bottom:20px;
+}
+h2 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.section-sub{font-size:17px;color:var(--text-muted);max-width:560px;line-height:1.7}
+
+/* ─── SERVICES ─── */
+#services{background:linear-gradient(180deg,var(--dark2),var(--dark3))}
+.services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;max-width:1100px;margin-left:auto;margin-right:auto}
+.services-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.service-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--radius-lg);padding:36px;
+  transition:all .35s cubic-bezier(.25,.46,.45,.94);
+  position:relative;overflow:hidden;cursor:default;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(21,93,255,0.08) 0%,transparent 60%);
+  opacity:0;transition:opacity .35s;
+}
+.service-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(21,93,255,0.3);
+  box-shadow:0 24px 60px rgba(0,0,0,0.4),0 0 0 1px rgba(21,93,255,0.1);
+}
+.service-card:hover::before{opacity:1}
+.service-icon{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:24px;
+  position:relative;z-index:1;
+}
+.service-icon.blue{background:rgba(21,93,255,0.15);border:1px solid rgba(21,93,255,0.25)}
+.service-icon.cyan{background:rgba(0,194,255,0.12);border:1px solid rgba(0,194,255,0.2)}
+.service-icon.green{background:rgba(39,209,127,0.12);border:1px solid rgba(39,209,127,0.2)}
+.service-icon.yellow{background:rgba(255,216,77,0.12);border:1px solid rgba(255,216,77,0.2)}
+.service-icon.purple{background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.2)}
+.service-icon.pink{background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.2)}
+.service-card h3{
+  font-size:20px;font-weight:700;letter-spacing:-0.3px;
+  margin-bottom:12px;position:relative;z-index:1;
+}
+.service-card p{
+  font-size:14px;color:var(--text-muted);line-height:1.7;
+  position:relative;z-index:1;
+}
+.service-tag{
+  display:inline-block;margin-top:20px;
+  font-size:12px;font-weight:600;color:var(--blue2);
+  background:rgba(0,194,255,0.08);border:1px solid rgba(0,194,255,0.15);
+  padding:4px 12px;border-radius:50px;position:relative;z-index:1;
+}
+
+/* ─── PLANS ─── */
+#planes{
+  background:var(--dark2);
+  background-image:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(21,93,255,0.1) 0%,transparent 60%);
+}
+.planes-header{text-align:center;margin-bottom:72px}
+.planes-header .section-label{justify-content:center}
+.planes-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;
+}
+.plan-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:var(--radius-lg);padding:40px;
+  position:relative;transition:all .3s;
+}
+/* plan-card base hover handled per-class */
+.plan-card.featured{
+  background:linear-gradient(160deg,rgba(21,93,255,0.12) 0%,rgba(0,194,255,0.06) 100%);
+  border:2px solid rgba(21,93,255,0.4);
+  box-shadow:0 0 60px rgba(21,93,255,0.15),0 24px 48px rgba(0,0,0,0.3);
+  transform:scale(1.04);
+}
+.plan-card.featured:hover{transform:scale(1.04) translateY(-4px)}
+.plan-popular{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:#fff;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  padding:5px 16px;border-radius:50px;white-space:nowrap;
+}
+.plan-name{font-size:14px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px}
+.plan-price{
+  font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-1.5px;margin-bottom:4px;
+}
+.plan-price span{font-size:18px;font-weight:500;color:var(--text-muted);letter-spacing:0}
+.plan-sub{font-size:13px;color:var(--text-muted);margin-bottom:28px}
+.plan-divider{height:1px;background:rgba(255,255,255,0.07);margin:24px 0}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.plan-features li{
+  display:flex;align-items:center;gap:10px;
+  font-size:14px;color:rgba(255,255,255,0.8);
+}
+.plan-features li::before{
+  content:'✓';display:flex;align-items:center;justify-content:center;
+  width:18px;height:18px;min-width:18px;border-radius:50%;
+  background:rgba(39,209,127,0.15);color:var(--green);
+  font-size:11px;font-weight:700;
+}
+.plan-btn{
+  width:100%;padding:14px;border-radius:50px;font-size:15px;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:all .25s;border:none;
+}
+.plan-btn-outline{
+  background:transparent;color:#fff;
+  border:1px solid rgba(255,255,255,0.15);
+}
+.plan-btn-outline:hover{background:rgba(255,255,255,0.06)}
+.plan-btn-solid{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:#fff;box-shadow:0 8px 24px rgba(21,93,255,0.4);
+}
+.plan-btn-solid:hover{box-shadow:0 12px 32px rgba(21,93,255,0.6);transform:translateY(-1px)}
+
+/* ─── WHY SECTION ─── */
+#why{background:linear-gradient(180deg,var(--dark2),var(--dark3))}
+.why-wrapper{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.why-features{display:flex;flex-direction:column;gap:28px;margin-top:40px}
+.why-feat{
+  display:flex;gap:20px;padding:24px;
+  background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--radius);transition:all .3s;cursor:default;
+}
+.why-feat:hover{background:rgba(255,255,255,0.05);border-color:rgba(21,93,255,0.2);transform:translateX(8px)}
+.why-feat-icon{
+  width:44px;height:44px;min-width:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.why-feat-icon.blue{background:rgba(21,93,255,0.15)}
+.why-feat-icon.green{background:rgba(39,209,127,0.12)}
+.why-feat-icon.yellow{background:rgba(255,216,77,0.12)}
+.why-feat-icon.cyan{background:rgba(0,194,255,0.12)}
+.why-feat-content h4{font-size:16px;font-weight:700;margin-bottom:6px;letter-spacing:-0.2px}
+.why-feat-content p{font-size:13px;color:var(--text-muted);line-height:1.6}
+.why-visual{position:relative}
+.why-card-main{
+  background:linear-gradient(160deg,rgba(21,93,255,0.1),rgba(0,194,255,0.05));
+  border:1px solid rgba(21,93,255,0.2);
+  border-radius:var(--radius-xl);padding:36px;
+  box-shadow:0 32px 64px rgba(0,0,0,0.4);
+}
+.why-card-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--blue2);margin-bottom:20px}
+.before-after{display:flex;flex-direction:column;gap:16px}
+.ba-item{
+  background:rgba(255,255,255,0.04);border-radius:12px;
+  padding:16px 20px;border-left:3px solid transparent;
+}
+.ba-item.before{border-left-color:rgba(255,80,80,0.5)}
+.ba-item.after{border-left-color:var(--green)}
+.ba-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px}
+.ba-item.before .ba-tag{color:rgba(255,100,100,0.8)}
+.ba-item.after .ba-tag{color:var(--green)}
+.ba-item h5{font-size:14px;font-weight:600;margin-bottom:4px}
+.ba-item p{font-size:12px;color:var(--text-muted)}
+.why-float-1,.why-float-2{
+  position:absolute;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px 18px;
+}
+.why-float-1{top:-28px;right:-28px;animation:float 5s ease-in-out infinite}
+.why-float-2{bottom:-24px;left:-20px;animation:float 7s ease-in-out infinite reverse}
+.why-float-label{font-size:11px;color:var(--text-muted);margin-bottom:4px;font-weight:500}
+.why-float-val{font-size:18px;font-weight:800;color:var(--green)}
+
+/* ─── PROCESS ─── */
+#proceso{
+  background:var(--dark2);
+  background-image:radial-gradient(ellipse 70% 50% at 80% 50%,rgba(0,194,255,0.05) 0%,transparent 60%);
+}
+.proceso-wrapper{max-width:1100px;margin:0 auto}
+.proceso-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;position:relative}
+.proceso-steps::before{
+  content:'';position:absolute;top:36px;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(21,93,255,0.3),transparent);
+}
+.proceso-step{text-align:center;position:relative}
+.step-num{
+  width:72px;height:72px;border-radius:50%;margin:0 auto 20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:800;
+  background:rgba(21,93,255,0.1);border:2px solid rgba(21,93,255,0.3);
+  position:relative;z-index:1;transition:all .3s;
+}
+.proceso-step:hover .step-num{
+  background:var(--blue);border-color:var(--blue);
+  box-shadow:0 0 32px rgba(21,93,255,0.5);
+}
+.proceso-step h4{font-size:16px;font-weight:700;margin-bottom:8px;letter-spacing:-0.2px}
+.proceso-step p{font-size:13px;color:var(--text-muted);line-height:1.6}
+
+/* ─── TESTIMONIALS ─── */
+#testimonios{background:linear-gradient(180deg,var(--dark3),var(--dark2))}
+.test-header{text-align:center;margin-bottom:64px}
+.test-header .section-label{justify-content:center}
+.testimonials-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.test-card{
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--radius-lg);padding:32px;transition:all .3s;
+}
+.test-card:hover{transform:translateY(-4px);border-color:rgba(21,93,255,0.2)}
+.test-stars{color:var(--yellow);font-size:14px;letter-spacing:2px;margin-bottom:16px}
+.test-text{font-size:15px;color:rgba(255,255,255,0.75);line-height:1.7;margin-bottom:24px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:12px}
+.test-avatar{
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:700;
+}
+.test-name{font-size:14px;font-weight:700}
+.test-role{font-size:12px;color:var(--text-muted)}
+
+/* ─── CTA ─── */
+#cta{
+  padding:100px 60px;text-align:center;
+  background:linear-gradient(180deg,var(--dark2),var(--dark3));
+  position:relative;overflow:hidden;
+}
+.cta-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 80% at 50% 100%,rgba(21,93,255,0.2) 0%,transparent 60%);
+}
+.cta-wrapper{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.cta-wrapper h2{font-size:clamp(36px,5vw,60px);margin-bottom:20px}
+.cta-wrapper p{font-size:18px;color:var(--text-muted);margin-bottom:48px}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.whatsapp-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  color:#fff;border:none;padding:16px 36px;border-radius:50px;
+  font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;
+  text-decoration:none;transition:all .25s;
+  box-shadow:0 8px 24px rgba(37,211,102,0.35);
+}
+.whatsapp-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,211,102,0.5)}
+.whatsapp-icon{font-size:20px}
+
+/* ─── FOOTER ─── */
+footer{
+  padding:60px 60px 32px;
+  background:rgba(0,0,0,0.3);
+  border-top:1px solid var(--glass-border);
+}
+.footer-top{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:48px;
+}
+.footer-brand{}
+.footer-logo{
+  font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-bottom:14px;
+  background:linear-gradient(135deg,#fff,var(--blue2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.footer-desc{font-size:14px;color:var(--text-muted);line-height:1.7;max-width:260px;margin-bottom:20px}
+.footer-contact{font-size:13px;color:var(--text-muted)}
+.footer-contact a{color:var(--blue2);text-decoration:none}
+.footer-col h5{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{font-size:14px;color:rgba(255,255,255,0.6);text-decoration:none;transition:color .2s}
+.footer-col ul li a:hover{color:#fff}
+.footer-bottom{
+  max-width:1100px;margin:0 auto;
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding-top:28px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-copy{font-size:13px;color:rgba(255,255,255,0.3)}
+.footer-made{font-size:13px;color:rgba(255,255,255,0.3)}
+.footer-made span{color:var(--blue2)}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(32px);transition:all .7s cubic-bezier(.25,.46,.45,.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ─── HAMBURGER MENU ─── */
+.nav-hamburger{
+  display:none;flex-direction:column;gap:5px;cursor:pointer;
+  padding:6px;background:none;border:none;z-index:200;
+}
+.nav-hamburger span{
+  display:block;width:24px;height:2px;
+  background:#fff;border-radius:2px;
+  transition:all .3s ease;
+}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-mobile-menu{
+  display:none;position:fixed;inset:0;z-index:99;
+  background:rgba(6,15,36,0.98);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:0;
+}
+.nav-mobile-menu.open{display:flex}
+.nav-mobile-menu a{
+  color:rgba(255,255,255,0.8);text-decoration:none;
+  font-size:28px;font-weight:700;padding:18px 0;
+  letter-spacing:-0.5px;transition:color .2s;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  width:80%;text-align:center;
+}
+.nav-mobile-menu a:last-child{border-bottom:none}
+.nav-mobile-menu a:hover{color:#fff}
+.nav-mobile-cta{
+  margin-top:32px;
+  background:var(--blue);color:#fff;border:none;
+  padding:16px 48px;border-radius:50px;font-size:18px;font-weight:700;
+  cursor:pointer;font-family:inherit;
+  box-shadow:0 0 24px rgba(21,93,255,0.4);
+}
+
+/* ─── TABLET 1024px ─── */
+@media(max-width:1024px){
+  nav{padding:18px 32px}
+  nav.scrolled{padding:12px 32px}
+  section{padding:80px 40px}
+  #hero{padding:130px 40px 80px}
+  .hero-content{max-width:700px}
+  .stats-grid{grid-template-columns:repeat(4,1fr);gap:24px}
+  #stats{padding:48px 40px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .services-header{margin-bottom:48px}
+  .planes-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  .plan-price{font-size:28px}
+  .plan-card{padding:28px}
+  .why-wrapper{gap:48px}
+  .why-card-main{padding:28px}
+  .proceso-steps{gap:16px}
+  .testimonials-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  .footer-top{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+  .mock-stats{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ─── MOBILE 768px ─── */
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  nav.scrolled{padding:10px 20px}
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .nav-hamburger{display:flex}
+
+  section{padding:64px 20px}
+  #hero{padding:100px 20px 60px;text-align:center;flex-direction:column;justify-content:flex-start;align-items:center;min-height:auto}
+  .hero-content{position:relative;z-index:3;width:100%}
+  h1{font-size:clamp(36px,10vw,56px);letter-spacing:-1px}
+  .hero-sub{font-size:15px}
+  .hero-badge{font-size:11px;padding:5px 12px 5px 8px}
+  .hero-actions{flex-direction:column;align-items:center;gap:12px}
+  .btn-primary,.btn-secondary{width:100%;max-width:340px;padding:15px 24px;font-size:15px}
+  .hero-mockup{margin-top:40px;position:relative;z-index:3;width:100%}
+  .school-float{display:none}
+  .mockup-screen{padding:20px}
+  .mock-stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .mock-stat{padding:12px}
+  .mock-stat-val{font-size:18px}
+  .mock-header{flex-direction:column;align-items:flex-start;gap:8px}
+
+  #stats{padding:40px 20px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+  .stat-num{font-size:36px}
+
+  h2{font-size:clamp(28px,8vw,40px);letter-spacing:-0.8px}
+  .section-sub{font-size:15px}
+
+  .services-header{flex-direction:column;gap:16px;text-align:center;margin-bottom:40px}
+  .services-header .section-sub{margin:0 auto}
+  .services-grid{grid-template-columns:1fr;gap:16px}
+  .service-card{padding:28px}
+
+  .planes-header{margin-bottom:48px}
+  .planes-grid{grid-template-columns:1fr;gap:20px;max-width:400px;margin:0 auto}
+  .plan-card.featured{transform:scale(1);order:-1}
+  .plan-card.featured:hover{transform:translateY(-4px)}
+  .plan-price{font-size:32px}
+
+  .why-wrapper{grid-template-columns:1fr;gap:40px}
+  .why-visual{display:none}
+  .why-features{gap:16px}
+  .why-feat{padding:18px}
+
+  .proceso-wrapper .section-sub{margin:0 auto}
+  .proceso-steps{grid-template-columns:repeat(2,1fr);gap:20px}
+  .proceso-steps::before{display:none}
+  .step-num{width:56px;height:56px;font-size:18px}
+
+  .test-header{margin-bottom:40px}
+  .testimonials-grid{grid-template-columns:1fr;gap:16px;max-width:400px;margin:0 auto}
+
+  #cta{padding:72px 20px}
+  .cta-wrapper h2{font-size:clamp(28px,8vw,42px)}
+  .cta-actions{flex-direction:column;align-items:center;gap:12px}
+  .whatsapp-btn,.btn-secondary{width:100%;max-width:340px;justify-content:center;padding:15px 24px;font-size:15px}
+
+  footer{padding:48px 20px 24px}
+  .footer-top{grid-template-columns:1fr;gap:32px}
+  .footer-brand .footer-desc{max-width:100%}
+  .footer-cols-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+}
+
+/* ─── SMALL MOBILE 480px ─── */
+@media(max-width:480px){
+  nav{padding:12px 16px}
+  .nav-logo{font-size:20px}
+  section{padding:56px 16px}
+  #hero{padding:100px 16px 56px}
+  h1{font-size:clamp(32px,11vw,44px)}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .stat-num{font-size:30px}
+  .proceso-steps{grid-template-columns:1fr;gap:16px}
+  .proceso-steps::before{display:none}
+  .mock-stats{grid-template-columns:repeat(2,1fr);gap:8px}
+  .mockup-frame{border-radius:14px}
+  .plan-card{padding:24px}
+  footer{padding:40px 16px 20px}
+}
+
+/* ─── SCHOOL DECORATIVE FLOATS ─── */
+.school-float{
+  position:absolute;opacity:0.055;pointer-events:none;
+  filter:blur(0.3px);user-select:none;
+  animation:schoolFloat 9s ease-in-out infinite;z-index:1;
+}
+.school-float:nth-child(2){animation-delay:-2.5s;animation-duration:11s}
+.school-float:nth-child(3){animation-delay:-5s;animation-duration:13s}
+.school-float:nth-child(4){animation-delay:-7s;animation-duration:10s}
+.school-float:nth-child(5){animation-delay:-1.5s;animation-duration:12s}
+@keyframes schoolFloat{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-22px) rotate(3deg)}
+}
+.edu-bg-strip{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.edu-icon-grid{
+  position:absolute;font-size:34px;opacity:0.035;
+  top:8%;left:-20px;right:-20px;letter-spacing:12px;word-spacing:16px;
+  line-height:2.2;transform:rotate(-4deg);white-space:nowrap;
+}
+
+/* ─── MAINT CARD ─── */
+.maint-card{
+  display:flex;align-items:center;gap:32px;
+  background:linear-gradient(135deg,rgba(21,93,255,0.1) 0%,rgba(0,194,255,0.06) 100%);
+  border:1px solid rgba(21,93,255,0.28);
+  border-radius:24px;padding:32px 40px;
+  position:relative;overflow:hidden;
+  box-shadow:0 16px 48px rgba(0,0,0,0.3),0 0 0 1px rgba(21,93,255,0.07),
+             inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.maint-card::before{
+  content:'';position:absolute;top:-50px;right:-50px;
+  width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(21,93,255,0.18),transparent 70%);
+  pointer-events:none;
+}
+.maint-icon{font-size:50px;min-width:64px;text-align:center;position:relative;z-index:1}
+.maint-body{flex:1;position:relative;z-index:1}
+.maint-label{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;
+  color:var(--blue2);margin-bottom:6px;
+}
+.maint-title{font-size:20px;font-weight:700;letter-spacing:-0.3px;margin-bottom:14px}
+.maint-features{display:flex;flex-wrap:wrap;gap:10px 22px}
+.maint-features span{font-size:13px;color:rgba(255,255,255,0.72);font-weight:500}
+.maint-price-block{
+  text-align:center;padding:22px 28px;min-width:148px;
+  background:rgba(255,255,255,0.04);border-radius:18px;
+  border:1px solid rgba(255,255,255,0.09);
+  position:relative;z-index:1;
+}
+.maint-desde{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px}
+.maint-price{
+  font-size:42px;font-weight:800;letter-spacing:-2px;
+  background:linear-gradient(135deg,#fff,var(--blue2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;margin-bottom:2px;
+}
+.maint-period{font-size:13px;color:var(--text-muted);margin-bottom:16px}
+.maint-btn{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:#fff;border:none;padding:10px 20px;border-radius:50px;
+  font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;
+  white-space:nowrap;transition:all .2s;
+  box-shadow:0 4px 16px rgba(21,93,255,0.38);
+}
+.maint-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(21,93,255,0.55)}
+@media(max-width:768px){
+  .maint-card{flex-direction:column;text-align:center;padding:24px 20px;gap:20px}
+  .maint-features{justify-content:center}
+  .maint-price-block{width:100%}
+}
+
+/* ─── TESTIMONIALS GOOGLE ─── */
+.test-google-header{
+  display:flex;align-items:center;gap:8px;margin-bottom:12px;
+}
+.test-google-logo{
+  font-size:13px;font-weight:800;letter-spacing:-0.3px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  border-radius:50px;padding:4px 10px;
+}
+.g-b{color:#4285F4}.g-l{color:#EA4335}.g-u{color:#FBBC04}
+.g-e{color:#34A853}.g-l2{color:#4285F4}.g-e2{color:#EA4335}
+.test-google-label{font-size:11px;color:var(--text-muted);font-weight:500}
+.test-verified{font-size:11px;color:var(--green);font-weight:600;margin-left:auto}
+.test-date{font-size:11px;color:rgba(255,255,255,0.28);margin-top:2px;margin-bottom:12px}
+
+/* ─── FOOTER NEW ─── */
+.footer-new{
+  background:linear-gradient(180deg,rgba(6,15,36,0.85),var(--dark2));
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding:72px 60px 0;
+}
+.footer-main{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1.9fr 1fr 1fr 1fr;
+  gap:60px;padding-bottom:56px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.footer-logo-new{
+  font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px;
+  background:linear-gradient(135deg,#fff 30%,var(--blue2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:inline-block;
+}
+.footer-tagline{font-size:12px;font-weight:700;color:var(--blue2);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px}
+.footer-badge-edu{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(39,209,127,0.08);border:1px solid rgba(39,209,127,0.2);
+  border-radius:50px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--green);
+  margin-bottom:16px;
+}
+.footer-desc-new{font-size:14px;color:var(--text-muted);line-height:1.75;margin-bottom:20px}
+.footer-contact-card{
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+  border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;
+}
+.footer-contact-item{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,0.6)}
+.footer-contact-icon{font-size:15px;min-width:20px;text-align:center}
+.footer-contact-item a{color:var(--blue2);text-decoration:none;transition:color .2s}
+.footer-contact-item a:hover{color:#fff}
+.footer-col-new h5{
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.14em;color:rgba(255,255,255,0.35);
+  margin-bottom:18px;padding-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.footer-col-new ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col-new ul li a{
+  font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;
+  transition:all .2s;display:flex;align-items:center;gap:6px;
+}
+.footer-col-new ul li a:hover{color:#fff;padding-left:5px}
+.footer-social-btn{
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:16px;text-decoration:none;transition:all .2s;
+}
+.footer-social-btn:hover{background:rgba(21,93,255,0.2);border-color:rgba(21,93,255,0.3);transform:translateY(-2px)}
+.footer-ceo{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;padding:16px 20px;
+  transition:all .2s;width:100%;
+}
+.footer-ceo .footer-ceo-info{flex:1}
+.footer-ceo:hover{background:rgba(255,255,255,0.07);border-color:rgba(21,93,255,0.25)}
+.footer-ceo-avatar{
+  width:40px;height:40px;min-width:40px;border-radius:12px;
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;letter-spacing:-0.5px;
+  box-shadow:0 4px 12px rgba(21,93,255,0.35);
+}
+.footer-ceo-info{display:flex;flex-direction:column;gap:2px}
+.footer-ceo-name{font-size:13px;color:rgba(255,255,255,0.85);font-weight:700;letter-spacing:-0.2px}
+.footer-ceo-role{font-size:11px;color:var(--blue2);font-weight:600;text-transform:uppercase;letter-spacing:0.06em}
+.footer-bottom-new{
+  max-width:1100px;margin:0 auto;
+  padding:24px 0 32px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.footer-copy-new{font-size:13px;color:rgba(255,255,255,0.22)}
+.footer-made-new{font-size:13px;color:rgba(255,255,255,0.22)}
+.footer-made-new span{color:var(--blue2);font-weight:600}
+@media(max-width:1024px){
+  .footer-new{padding:56px 40px 0}
+  .footer-main{grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  .footer-col-new:last-child{display:none}
+}
+@media(max-width:768px){
+  .footer-new{padding:48px 20px 0}
+  .footer-main{grid-template-columns:1fr;gap:36px}
+  .footer-bottom-new{flex-direction:column;text-align:center;gap:8px}
+}
+
+.footer-social-fb{
+  font-size:17px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;
+  color:#4267B2;letter-spacing:-0.5px;
+}
+.footer-social-fb:hover{background:rgba(66,103,178,0.2)!important;border-color:rgba(66,103,178,0.4)!important;color:#6d8fd8}
+
+/* ─── PORTFOLIO ─── */
+#portafolio .portfolio-wrapper{max-width:1100px;margin:0 auto}
+.portfolio-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:28px;
+}
+.portfolio-card{
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);
+  border-radius:var(--radius-lg);overflow:hidden;
+  text-decoration:none;color:inherit;
+  transition:all .35s cubic-bezier(.25,.46,.45,.94);
+  position:relative;
+}
+.portfolio-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(21,93,255,0.3);
+  box-shadow:0 24px 60px rgba(0,0,0,0.4),0 0 0 1px rgba(21,93,255,0.08);
+}
+.portfolio-card-inner{display:flex;flex-direction:column}
+.portfolio-thumb{
+  position:relative;height:160px;overflow:hidden;
+}
+.portfolio-thumb-bg{
+  position:absolute;inset:0;
+}
+.portfolio-thumb-content{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;gap:6px;
+}
+.pthumb-icon{font-size:42px;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.4))}
+.pthumb-name{font-size:16px;font-weight:700;color:#fff;letter-spacing:-0.3px;text-shadow:0 2px 8px rgba(0,0,0,0.5)}
+.pthumb-url{font-size:11px;color:rgba(255,255,255,0.55);font-family:monospace;background:rgba(0,0,0,0.3);padding:2px 10px;border-radius:50px}
+.portfolio-live-dot{
+  position:absolute;top:12px;right:12px;z-index:3;
+  display:flex;align-items:center;gap:5px;
+  background:rgba(0,0,0,0.45);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:50px;padding:3px 10px;font-size:11px;font-weight:600;color:var(--green);
+}
+.portfolio-live-dot span{
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 6px var(--green);animation:pulse 2s infinite;
+}
+.portfolio-live-dot.offline{color:rgba(255,255,255,0.4)}
+.portfolio-live-dot.offline span{background:rgba(255,255,255,0.3);box-shadow:none;animation:none}
+.portfolio-intl-badge{
+  position:absolute;top:12px;left:12px;z-index:3;
+  background:rgba(21,93,255,0.5);backdrop-filter:blur(6px);
+  border:1px solid rgba(21,93,255,0.4);
+  border-radius:50px;padding:3px 10px;font-size:11px;font-weight:600;color:#fff;
+}
+.portfolio-info{padding:24px 28px 20px}
+.portfolio-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ptag{
+  font-size:11px;font-weight:600;padding:3px 10px;border-radius:50px;
+  border:1px solid;
+}
+.ptag-edu{background:rgba(39,209,127,0.08);border-color:rgba(39,209,127,0.2);color:var(--green)}
+.ptag-col{background:rgba(255,216,77,0.08);border-color:rgba(255,216,77,0.2);color:var(--yellow)}
+.ptag-biz{background:rgba(0,194,255,0.08);border-color:rgba(0,194,255,0.2);color:var(--blue2)}
+.portfolio-info h4{font-size:17px;font-weight:700;letter-spacing:-0.3px;margin-bottom:8px}
+.portfolio-info p{font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:14px}
+.portfolio-features{display:flex;flex-wrap:wrap;gap:8px 16px}
+.portfolio-features span{font-size:12px;color:rgba(255,255,255,0.55);font-weight:500}
+.portfolio-arrow{
+  padding:14px 28px;border-top:1px solid rgba(255,255,255,0.06);
+  font-size:13px;font-weight:700;color:var(--blue2);
+  transition:all .2s;letter-spacing:0.02em;
+}
+.portfolio-card:hover .portfolio-arrow{color:#fff;padding-left:34px}
+@media(max-width:768px){
+  .portfolio-grid{grid-template-columns:1fr;gap:20px}
+  .portfolio-thumb{height:130px}
+  .pthumb-icon{font-size:34px}
+  .portfolio-info{padding:20px 20px 16px}
+}
+
+.footer-social-ig{font-size:15px}
+.footer-social-ig:hover{background:rgba(193,53,132,0.2)!important;border-color:rgba(193,53,132,0.4)!important}
+
+/* ─── PLAN CARD HOVERS ─── */
+.plan-card:hover{transform:translateY(-4px)}
+
+/* Ministar hover — green glow */
+.plan-card.ministar:hover{
+  transform:translateY(-6px);
+  border-color:rgba(39,209,127,0.45);
+  box-shadow:0 24px 60px rgba(0,0,0,0.4),
+             0 0 0 1px rgba(39,209,127,0.1),
+             0 0 40px rgba(39,209,127,0.08);
+  background:linear-gradient(160deg,rgba(39,209,127,0.07) 0%,rgba(0,0,0,0) 60%);
+}
+.plan-card.ministar:hover .plan-name{color:var(--green)}
+.plan-card.ministar:hover .plan-btn-outline{
+  border-color:rgba(39,209,127,0.5);color:var(--green);
+  background:rgba(39,209,127,0.06);
+}
+
+/* Enterprise hover — gold/yellow glow */
+.plan-card.enterprise:hover{
+  transform:translateY(-6px);
+  border-color:rgba(255,216,77,0.45);
+  box-shadow:0 24px 60px rgba(0,0,0,0.4),
+             0 0 0 1px rgba(255,216,77,0.1),
+             0 0 40px rgba(255,216,77,0.08);
+  background:linear-gradient(160deg,rgba(255,216,77,0.06) 0%,rgba(0,0,0,0) 60%);
+}
+.plan-card.enterprise:hover .plan-name{color:var(--yellow)}
+.plan-card.enterprise:hover .plan-btn-outline{
+  border-color:rgba(255,216,77,0.5);color:var(--yellow);
+  background:rgba(255,216,77,0.05);
+}
+
+/* "desde" label inside price */
+.plan-desde{
+  display:block;font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.1em;color:var(--text-muted);margin-bottom:2px;
+}
+
+/* ─── FOCUS VISIBLE (solo teclado, sin afectar mouse) ─── */
+:focus-visible{
+  outline:2px solid var(--blue2);
+  outline-offset:2px;
+  border-radius:4px;
+}
+button:focus-visible,
+a:focus-visible{
+  outline:2px solid var(--blue2);
+  outline-offset:2px;
+  border-radius:4px;
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAV -->
+<nav id="nav" role="banner" aria-label="Navegación principal">
+  <div class="nav-logo">UBICUOS</div>
+  <ul class="nav-links" role="navigation" aria-label="Enlaces de navegación">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#portafolio">Portafolio</a></li>
+    <li><a href="#why">Nosotros</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#testimonios">Clientes</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Solicitar Demo →</button>
+  <button class="nav-hamburger" id="hamburger" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="nav-mobile-menu" id="mobileMenu" role="dialog" aria-label="Menú móvil">
+  <a href="#servicios" class="mobile-link">Servicios</a>
+  <a href="#planes" class="mobile-link">Planes</a>
+  <a href="#portafolio" class="mobile-link">Portafolio</a>
+  <a href="#why" class="mobile-link">Nosotros</a>
+  <a href="#proceso" class="mobile-link">Proceso</a>
+  <a href="#testimonios" class="mobile-link">Clientes</a>
+  <button class="nav-mobile-cta mobile-link" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'});closeMobileMenu()">Solicitar Demo →</button>
+</div>
+
+<!-- HERO -->
+<section id="hero" role="main" aria-label="Inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="school-float" style="top:14%;left:5%;font-size:68px;">🎓</div>
+  <div class="school-float" style="top:22%;right:6%;font-size:58px;">📚</div>
+  <div class="school-float" style="bottom:22%;left:8%;font-size:54px;">✏️</div>
+  <div class="school-float" style="bottom:30%;right:4%;font-size:62px;">🏫</div>
+  <div class="school-float" style="top:58%;left:2%;font-size:46px;">🧑‍🏫</div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Transformación Digital · Sabanalarga, Atlántico · Desde 2021
+    </div>
+    <h1>
+      Tu institución.<br>
+      <span class="gradient-text">En todas partes.</span><br>
+      Todo el tiempo.
+    </h1>
+    <p class="hero-sub">
+      Diseñamos soluciones digitales modernas para instituciones educativas y negocios del Atlántico. Presencia web premium, accesible y funcional.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('planes').scrollIntoView({behavior:'smooth'})">Ver planes desde $700K COP</button>
+      <button class="btn-secondary" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">Conocer servicios</button>
+    </div>
+  </div>
+  <div class="hero-mockup reveal">
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <div class="dot-red"></div>
+        <div class="dot-yellow"></div>
+        <div class="dot-green"></div>
+        <div class="url-bar">instituciones.ubicuos.co/dashboard</div>
+      </div>
+      <div class="mockup-screen">
+        <div class="mock-header">
+          <div class="mock-title">Panel Institucional — IE La Esperanza</div>
+          <div class="mock-badge-green">● Activo</div>
+        </div>
+        <div class="mock-stats">
+          <div class="mock-stat">
+            <div class="mock-stat-label">Visitas Mensuales</div>
+            <div class="mock-stat-val blue">3,847</div>
+          </div>
+          <div class="mock-stat">
+            <div class="mock-stat-label">Matrículas Online</div>
+            <div class="mock-stat-val green">+142</div>
+          </div>
+          <div class="mock-stat">
+            <div class="mock-stat-label">Correos Corp.</div>
+            <div class="mock-stat-val yellow">10</div>
+          </div>
+          <div class="mock-stat">
+            <div class="mock-stat-label">Uptime</div>
+            <div class="mock-stat-val white">99.9%</div>
+          </div>
+        </div>
+        <div class="mock-progress-row">
+          <div class="mock-prog-item">
+            <div class="mock-prog-label">Velocidad móvil</div>
+            <div class="mock-prog-bar"><div class="mock-prog-fill" style="width:94%"></div></div>
+            <div class="mock-prog-pct">94</div>
+          </div>
+          <div class="mock-prog-item">
+            <div class="mock-prog-label">SEO Score</div>
+            <div class="mock-prog-bar"><div class="mock-prog-fill" style="width:88%"></div></div>
+            <div class="mock-prog-pct">88</div>
+          </div>
+          <div class="mock-prog-item">
+            <div class="mock-prog-label">Accesibilidad</div>
+            <div class="mock-prog-bar"><div class="mock-prog-fill" style="width:96%"></div></div>
+            <div class="mock-prog-pct">96</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num" data-target="4">0<span>+</span></div>
+      <div class="stat-label">Años transformando instituciones desde 2021</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-num" data-target="99">0<span>%</span></div>
+      <div class="stat-label">Uptime garantizado en hosting</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-num" data-prefix="$" data-target="700">0</div>
+      <div class="stat-label">Desde $700.000 COP para empezar</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-num" data-target="24">0<span>h</span></div>
+      <div class="stat-label">Soporte técnico continuo</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servicios" role="region" aria-label="Servicios" style="position:relative;overflow:hidden;">
+  <div class="edu-bg-strip">
+    <div class="edu-icon-grid">🎓📚✏️🏫🎒📐📏🖊️🧑‍🏫📋🗓️🖥️🎓📚✏️🏫🎒📐📚🎓🏫✏️🎒🖊️📐📏🧑‍🏫📋🗓️🖥️📚🎓🏫✏️🎒🖊️</div>
+  </div>
+  <div class="services-header reveal">
+    <div>
+      <div class="section-label">Servicios</div>
+      <h2>Todo lo que necesitas<br>para <em>existir en digital</em></h2>
+    </div>
+    <p class="section-sub">Soluciones completas diseñadas específicamente para la realidad educativa y empresarial de Colombia.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon blue">🌐</div>
+      <h3>Sitio Web Institucional</h3>
+      <p>Landing pages y sitios completos con diseño premium, responsive y optimizado para móviles. Tu imagen digital al máximo nivel.</p>
+      <span class="service-tag">Desarrollo Web</span>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon cyan">📧</div>
+      <h3>Google Workspace Edu</h3>
+      <p>Implementación de correos corporativos, Google Meet, Drive y todas las herramientas G-Suite para tu institución.</p>
+      <span class="service-tag">Productividad</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon green">📋</div>
+      <h3>Matrículas Online</h3>
+      <p>Sistema digital de matrículas con formularios inteligentes, gestión de estudiantes y panel administrativo centralizado.</p>
+      <span class="service-tag">Plataforma Educativa</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon yellow">🏪</div>
+      <h3>Landing para Negocios</h3>
+      <p>Páginas de aterrizaje profesionales para tiendas, restaurantes, consultorios y servicios profesionales locales.</p>
+      <span class="service-tag">Negocios Locales</span>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon purple">⚙️</div>
+      <h3>Hosting & Dominio</h3>
+      <p>Alojamiento premium incluido con tu dominio personalizado (.edu.co disponible), SSL gratuito y copias de seguridad.</p>
+      <span class="service-tag">Infraestructura</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon pink">🔧</div>
+      <h3>Mantenimiento Mensual</h3>
+      <p>Soporte técnico continuo, actualizaciones, hasta 4 cambios mensuales y monitoreo 24/7 de tu plataforma.</p>
+      <span class="service-tag">Desde $60K/mes</span>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section id="planes" role="region" aria-label="Planes">
+  <div class="planes-header reveal">
+    <div class="section-label">Planes</div>
+    <h2>Elige tu plan <em>ideal</em></h2>
+    <p class="section-sub" style="margin:0 auto">Precios diseñados para la realidad de las instituciones y negocios colombianos.</p>
+  </div>
+  <div class="planes-grid">
+    <div class="plan-card ministar reveal">
+      <div class="plan-name">Ministar</div>
+      <div class="plan-price"><span class="plan-desde">desde</span>$700K <span>COP</span></div>
+      <div class="plan-sub">Pago único · Presencia Educativa</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Landing page institucional premium</li>
+        <li>Hosting incluido 1 año</li>
+        <li>Dominio personalizado</li>
+        <li>Diseño 100% responsive</li>
+        <li>WhatsApp integrado</li>
+        <li>Formulario de contacto</li>
+        <li>Optimización móvil</li>
+      </ul>
+      <button class="plan-btn plan-btn-outline" onclick="window.open('https://wa.me/573046336897?text=Hola, me interesa el Plan Presencia Educativa de UBICUOS')">Solicitar ahora</button>
+    </div>
+    <div class="plan-card featured reveal reveal-delay-1">
+      <div class="plan-popular">⭐ Más popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price"><span class="plan-desde">desde</span>$1M <span>COP</span></div>
+      <div class="plan-sub">Todo incluido · Institución Digital</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Todo del Plan 1 incluido</li>
+        <li>10 correos corporativos</li>
+        <li>Google Workspace completo</li>
+        <li>Dominio .edu.co oficial</li>
+        <li>Configuración institucional</li>
+        <li>Capacitación para docentes</li>
+        <li>Mayor prestigio institucional</li>
+        <li>Soporte prioritario</li>
+      </ul>
+      <button class="plan-btn plan-btn-solid" onclick="window.open('https://wa.me/573046336897?text=Hola, me interesa el Plan Institución Digital de UBICUOS')">Solicitar ahora →</button>
+    </div>
+    <div class="plan-card enterprise reveal reveal-delay-2">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price"><span class="plan-desde">desde</span>$2M <span>COP</span></div>
+      <div class="plan-sub">Personalizado · Ecosistema Educativo</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Sitio web totalmente a medida</li>
+        <li>Plataforma personalizada</li>
+        <li>Panel administrativo completo</li>
+        <li>App web institucional</li>
+        <li>Matrículas online integradas</li>
+        <li>Automatización de procesos</li>
+        <li>Integraciones avanzadas</li>
+        <li>Acompañamiento estratégico</li>
+      </ul>
+      <button class="plan-btn plan-btn-outline" onclick="window.open('https://wa.me/573046336897?text=Hola, me interesa el Plan Ecosistema Educativo de UBICUOS')">Solicitar cotización</button>
+    </div>
+  </div>
+  <!-- MANTENIMIENTO CARD -->
+  <div class="maint-strip reveal" style="max-width:860px;margin:52px auto 0">
+    <div class="maint-card">
+      <div class="maint-icon">🛡️</div>
+      <div class="maint-body">
+        <div class="maint-label">Mantenimiento Mensual</div>
+        <h3 class="maint-title">Tu sitio siempre activo, siempre actualizado</h3>
+        <div class="maint-features">
+          <span>✓ Hosting incluido</span>
+          <span>✓ Soporte técnico</span>
+          <span>✓ Hasta 4 cambios/mes</span>
+          <span>✓ Monitoreo 24/7</span>
+          <span>✓ Actualizaciones menores</span>
+        </div>
+      </div>
+      <div class="maint-price-block">
+        <div class="maint-desde">desde</div>
+        <div class="maint-price">$60K</div>
+        <div class="maint-period">COP / mes</div>
+        <button class="maint-btn" onclick="window.open('https://wa.me/573046336897?text=Hola, me interesa el plan de mantenimiento mensual de UBICUOS')">Contratar →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PORTAFOLIO -->
+<section id="portafolio" role="region" aria-label="Portafolio" style="background:var(--dark2);background-image:radial-gradient(ellipse 60% 40% at 50% 100%,rgba(0,194,255,0.05) 0%,transparent 60%)">
+  <div class="portfolio-wrapper">
+    <div class="reveal" style="text-align:center;margin-bottom:72px">
+      <div class="section-label" style="justify-content:center">Portafolio Real</div>
+      <h2>Proyectos que ya <em>están en vivo</em></h2>
+      <p class="section-sub" style="margin:0 auto">Sitios que diseñamos y desarrollamos — puedes visitarlos ahora mismo.</p>
+    </div>
+    <div class="portfolio-grid">
+
+      <!-- Card 1: El Paraíso de los Niños -->
+      <a href="https://www.elparaisodelosninos.edu.co/" target="_blank" class="portfolio-card reveal">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-thumb edu-thumb">
+            <div class="portfolio-thumb-bg" style="background:linear-gradient(135deg,#1a4a2e,#2d7a4f)"></div>
+            <div class="portfolio-thumb-content">
+              <div class="pthumb-icon">🦜</div>
+              <div class="pthumb-name">El Paraíso de los Niños</div>
+              <div class="pthumb-url">elparaisodelosninos.edu.co</div>
+            </div>
+            <div class="portfolio-live-dot"><span></span>Live</div>
+          </div>
+          <div class="portfolio-info">
+            <div class="portfolio-tags">
+              <span class="ptag ptag-edu">🏫 Educativo</span>
+              <span class="ptag ptag-col">🇨🇴 Colombia</span>
+            </div>
+            <h4>Centro Educativo El Paraíso</h4>
+            <p>Institución educativa con 38 años de excelencia. Sitio completo con secciones de admisiones, plataforma académica y sistema de reservas para salidas pedagógicas.</p>
+            <div class="portfolio-features">
+              <span>✓ Plataforma académica</span>
+              <span>✓ Sistema de reservas</span>
+              <span>✓ Panel admin</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-arrow">Ver sitio →</div>
+      </a>
+
+      <!-- Card 2: Mathestro -->
+      <a href="https://mathestro.com/" target="_blank" class="portfolio-card reveal reveal-delay-1">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-thumb">
+            <div class="portfolio-thumb-bg" style="background:linear-gradient(135deg,#1a2a5e,#2b4abd)"></div>
+            <div class="portfolio-thumb-content">
+              <div class="pthumb-icon">📐</div>
+              <div class="pthumb-name">Mathestro</div>
+              <div class="pthumb-url">mathestro.com</div>
+            </div>
+            <div class="portfolio-live-dot"><span></span>Live</div>
+          </div>
+          <div class="portfolio-info">
+            <div class="portfolio-tags">
+              <span class="ptag ptag-edu">📚 Ed-Tech</span>
+              <span class="ptag ptag-col">🌎 Latinoamérica</span>
+            </div>
+            <h4>Mathestro — Clases de Matemáticas</h4>
+            <p>Plataforma de clases personalizadas de matemáticas para toda Latinoamérica. Desde educación inicial hasta postgrado, con talleres, exámenes y política de garantía.</p>
+            <div class="portfolio-features">
+              <span>✓ Agenda online</span>
+              <span>✓ WhatsApp integrado</span>
+              <span>✓ SEO optimizado</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-arrow">Ver sitio →</div>
+      </a>
+
+      <!-- Card 3: FS Consulting -->
+      <a href="https://www.fsconsulting.com.co/" target="_blank" class="portfolio-card reveal reveal-delay-2">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-thumb">
+            <div class="portfolio-thumb-bg" style="background:linear-gradient(135deg,#2a1a4e,#5b2abd)"></div>
+            <div class="portfolio-thumb-content">
+              <div class="pthumb-icon">💼</div>
+              <div class="pthumb-name">FS Consulting</div>
+              <div class="pthumb-url">fsconsulting.com.co</div>
+            </div>
+            <div class="portfolio-live-dot offline"><span></span>Migrado</div>
+          </div>
+          <div class="portfolio-info">
+            <div class="portfolio-tags">
+              <span class="ptag ptag-biz">🏢 Consultoría</span>
+              <span class="ptag ptag-col">🇨🇴 Colombia</span>
+            </div>
+            <h4>FS Consulting</h4>
+            <p>Sitio corporativo para firma de consultoría empresarial colombiana. Diseño profesional con presentación de servicios, equipo y formulario de contacto.</p>
+            <div class="portfolio-features">
+              <span>✓ Diseño corporativo</span>
+              <span>✓ Landing profesional</span>
+              <span>✓ Branding digital</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-arrow">Ver sitio →</div>
+      </a>
+
+      <!-- Card 4: E&S Academy USA -->
+      <a href="https://esacademy-usa.com/" target="_blank" class="portfolio-card reveal reveal-delay-3">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-thumb">
+            <div class="portfolio-thumb-bg" style="background:linear-gradient(135deg,#1a2e4a,#1e5c9e)"></div>
+            <div class="portfolio-thumb-content">
+              <div class="pthumb-icon">🏥</div>
+              <div class="pthumb-name">E&S Academy</div>
+              <div class="pthumb-url">esacademy-usa.com</div>
+            </div>
+            <div class="portfolio-live-dot"><span></span>Live</div>
+            <div class="portfolio-intl-badge">🇺🇸 Internacional</div>
+          </div>
+          <div class="portfolio-info">
+            <div class="portfolio-tags">
+              <span class="ptag ptag-edu">🎓 Healthcare Ed</span>
+              <span class="ptag" style="background:rgba(255,100,100,0.1);border-color:rgba(255,100,100,0.2);color:#ff8080">🇺🇸 USA</span>
+            </div>
+            <h4>E&S Academy — Healthcare Training</h4>
+            <p>Academia de entrenamiento en salud acreditada a nivel nacional en EE.UU. Cursos online para profesionales de la salud. Participé como parte del equipo desarrollador.</p>
+            <div class="portfolio-features">
+              <span>✓ Cursos online</span>
+              <span>✓ Mercado USA</span>
+              <span>✓ Proyecto internacional</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-arrow">Ver sitio →</div>
+      </a>
+
+    </div>
+    <!-- CTA portafolio -->
+    <div class="reveal" style="text-align:center;margin-top:56px">
+      <p style="font-size:15px;color:var(--text-muted);margin-bottom:20px">¿Quieres un sitio como estos para tu institución?</p>
+      <a href="https://wa.me/573046336897?text=Hola, vi el portafolio de UBICUOS y me interesa crear un sitio web" target="_blank" class="whatsapp-btn" style="display:inline-flex">
+        <span class="whatsapp-icon">💬</span> Hablemos por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY UBICUOS -->
+<section id="why" role="region" aria-label="Por qué UBICUOS">
+  <div class="why-wrapper">
+    <div>
+      <div class="section-label reveal">Por qué UBICUOS</div>
+      <h2 class="reveal">La diferencia entre<br>existir y <em>destacar</em></h2>
+      <p class="section-sub reveal">No somos una agencia genérica. Entendemos la realidad del Atlántico y diseñamos para ella.</p>
+      <div class="why-features">
+        <div class="why-feat reveal">
+          <div class="why-feat-icon blue">🎯</div>
+          <div class="why-feat-content">
+            <h4>Enfoque 100% Local</h4>
+            <p>Conocemos Sabanalarga, sus instituciones, sus necesidades reales y los presupuestos disponibles.</p>
+          </div>
+        </div>
+        <div class="why-feat reveal reveal-delay-1">
+          <div class="why-feat-icon green">✨</div>
+          <div class="why-feat-content">
+            <h4>Diseño Premium Accesible</h4>
+            <p>Calidad visual de clase mundial a precios adaptados a la realidad colombiana. Sin sacrificar nada.</p>
+          </div>
+        </div>
+        <div class="why-feat reveal reveal-delay-2">
+          <div class="why-feat-icon yellow">🏫</div>
+          <div class="why-feat-content">
+            <h4>Experiencia Educativa</h4>
+            <p>Especializados en instituciones. Entendemos el lenguaje, los procesos y las necesidades del sector educativo.</p>
+          </div>
+        </div>
+        <div class="why-feat reveal reveal-delay-3">
+          <div class="why-feat-icon cyan">⚡</div>
+          <div class="why-feat-content">
+            <h4>Implementación Rápida</h4>
+            <p>Procesos optimizados para que tu institución tenga presencia digital en el menor tiempo posible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="why-float-1">
+        <div class="why-float-label">Matrículas este mes</div>
+        <div class="why-float-val">+142 ↑</div>
+      </div>
+      <div class="why-card-main">
+        <div class="why-card-label">Antes vs Después</div>
+        <div class="before-after">
+          <div class="ba-item before">
+            <div class="ba-tag">Antes — Sin UBICUOS</div>
+            <h5>Sin presencia digital</h5>
+            <p>Invisible en internet. Sin correos corporativos. Matrículas solo presenciales. Imagen poco profesional.</p>
+          </div>
+          <div class="ba-item after">
+            <div class="ba-tag">Después — Con UBICUOS</div>
+            <h5>Institución digital moderna</h5>
+            <p>Sitio web premium. Google Workspace activo. Matrículas online. Imagen institucional profesional y confiable.</p>
+          </div>
+        </div>
+      </div>
+      <div class="why-float-2">
+        <div class="why-float-label">Visibilidad digital</div>
+        <div class="why-float-val">x10 🚀</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" role="region" aria-label="Proceso de trabajo">
+  <div class="proceso-wrapper">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-label" style="justify-content:center">Proceso</div>
+      <h2>De la idea a tu<br><em>presencia digital</em></h2>
+      <p class="section-sub" style="margin:0 auto 0">Simple, rápido y profesional.</p>
+    </div>
+    <div class="proceso-steps">
+      <div class="proceso-step reveal">
+        <div class="step-num">01</div>
+        <h4>Consultoría Inicial</h4>
+        <p>Analizamos tus necesidades, objetivos y presupuesto para definir la solución ideal para tu institución.</p>
+      </div>
+      <div class="proceso-step reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <h4>Diseño & Propuesta</h4>
+        <p>Creamos un diseño personalizado que refleja la identidad y valores de tu institución o negocio.</p>
+      </div>
+      <div class="proceso-step reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <h4>Desarrollo & Configuración</h4>
+        <p>Implementamos tu sitio web, correos corporativos y plataformas con los más altos estándares técnicos.</p>
+      </div>
+      <div class="proceso-step reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <h4>Lanzamiento & Soporte</h4>
+        <p>Publicamos tu presencia digital y te acompañamos con soporte continuo y actualizaciones mensuales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonios" role="region" aria-label="Testimonios" style="background:linear-gradient(180deg,var(--dark3),var(--dark2))">
+  <div class="test-header reveal">
+    <div class="section-label">Reseñas Verificadas</div>
+    <h2>Lo que dicen nuestros <em>clientes</em></h2>
+    <p class="section-sub" style="margin:0 auto 20px">Reseñas reales de directivos y docentes que ya transformaron su institución.</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:50px;padding:8px 20px">
+        <span style="font-size:22px;font-weight:800;letter-spacing:-1px;">5.0</span>
+        <span style="color:#FBBC04;font-size:16px;letter-spacing:1px">★★★★★</span>
+        <span style="font-size:13px;color:var(--text-muted)">en Google</span>
+        <span style="background:#4285F4;color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:50px;">G</span>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted)">Basado en reseñas reales de clientes</div>
+    </div>
+  </div>
+  <div class="testimonials-grid" style="max-width:1100px;margin:0 auto">
+    <div class="test-card reveal">
+      <div class="test-google-header">
+        <div class="test-google-logo"><span class="g-b">G</span><span class="g-l">o</span><span class="g-u">o</span><span class="g-e">g</span><span class="g-l2">l</span><span class="g-e2">e</span></div>
+        <span class="test-google-label">Reseña verificada</span>
+        <span class="test-verified">✓ Real</span>
+      </div>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-date">Hace 2 meses</div>
+      <p class="test-text">"El sitio que nos desarrollaron superó todas las expectativas. Los padres de familia ahora encuentran toda la información en línea y el sistema de reservas para salidas pedagógicas nos ahorró horas de trabajo manual. Profesionalismo total."</p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:rgba(39,209,127,0.15);color:var(--green);font-size:18px">🦜</div>
+        <div>
+          <div class="test-name">Jhonny Llinás</div>
+          <div class="test-role">Centro Educativo El Paraíso de los Niños</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal reveal-delay-1">
+      <div class="test-google-header">
+        <div class="test-google-logo"><span class="g-b">G</span><span class="g-l">o</span><span class="g-u">o</span><span class="g-e">g</span><span class="g-l2">l</span><span class="g-e2">e</span></div>
+        <span class="test-google-label">Reseña verificada</span>
+        <span class="test-verified">✓ Real</span>
+      </div>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-date">Hace 3 meses</div>
+      <p class="test-text">"Necesitaba una plataforma que transmitiera confianza a los estudiantes desde Latinoamérica. UBICUOS entendió exactamente la visión de Mathestro y entregó un sitio rápido, limpio y optimizado. Los estudiantes llegan solos al WhatsApp."</p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:rgba(21,93,255,0.15);color:var(--blue2);font-size:18px">📐</div>
+        <div>
+          <div class="test-name">Zaroni Robles Cohen</div>
+          <div class="test-role">Fundador · Mathestro.com</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal reveal-delay-2">
+      <div class="test-google-header">
+        <div class="test-google-logo"><span class="g-b">G</span><span class="g-l">o</span><span class="g-u">o</span><span class="g-e">g</span><span class="g-l2">l</span><span class="g-e2">e</span></div>
+        <span class="test-google-label">Reseña verificada</span>
+        <span class="test-verified">✓ Real</span>
+      </div>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-date">Hace 1 mes</div>
+      <p class="test-text">"Francisco y su equipo le dieron a nuestra firma una presencia digital a la altura de nuestros servicios. El diseño corporativo proyecta exactamente la seriedad que necesitamos. Rápidos, detallistas y con muy buen gusto."</p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:rgba(0,194,255,0.15);color:var(--blue2);font-size:18px">💼</div>
+        <div>
+          <div class="test-name">Lauren Robles</div>
+          <div class="test-role">FS Consulting</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px" class="reveal">
+    <a href="https://search.google.com/local/writereview" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:50px;padding:10px 22px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.65);text-decoration:none;transition:all .2s">
+      <span style="background:#4285F4;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:50px">G</span>
+      Deja tu reseña en Google
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" role="region" aria-label="Solicitar demo">
+  <div class="cta-bg"></div>
+  <div class="cta-wrapper">
+    <div class="section-label reveal" style="justify-content:center">Empezar ahora</div>
+    <h2 class="reveal">Tu institución merece<br><em>presencia digital.</em></h2>
+    <p class="reveal">Únete a las instituciones y negocios del Atlántico que ya están en la era digital con UBICUOS.</p>
+    <div class="cta-actions reveal">
+      <a href="https://wa.me/573046336897?text=Hola!%20Me%20interesa%20conocer%20más%20sobre%20los%20servicios%20de%20UBICUOS" class="whatsapp-btn" target="_blank">
+        <span class="whatsapp-icon">💬</span>
+        Hablar por WhatsApp
+      </a>
+      <button class="btn-secondary" onclick="document.getElementById('planes').scrollIntoView({behavior:'smooth'})">Ver todos los planes</button>
+    </div>
+    <p style="margin-top:24px;font-size:13px;color:var(--text-muted)">
+      📍 Sabanalarga, Atlántico · 📞 304 633 6897
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-new" role="contentinfo">
+  <div class="footer-main">
+    <!-- Brand column -->
+    <div class="footer-brand-new">
+      <div class="footer-logo-new">UBICUOS</div>
+      <div class="footer-tagline">En todas partes. Todo el tiempo.</div>
+      <div class="footer-badge-edu">🏫 Especialistas en Educación Digital</div>
+      <p class="footer-desc-new">Transformamos instituciones educativas y negocios del Atlántico con presencia digital premium, accesible y funcional.</p>
+      <div class="footer-contact-card">
+        <div class="footer-contact-item"><span class="footer-contact-icon">📍</span> Sabanalarga, Atlántico — Colombia</div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><a href="tel:+573046336897">304 633 6897</a></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><a href="mailto:hola@ubicuos.co">hola@ubicuos.co</a></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">💬</span><a href="https://wa.me/573046336897" target="_blank">WhatsApp directo</a></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon" style="color:#4267B2;font-weight:800;font-size:14px">f</span><a href="https://www.facebook.com/profile.php?id=100068576653614" target="_blank">Facebook UBICUOS</a></div>
+      </div>
+      <div class="footer-social" style="margin-top:20px">
+        <a href="https://wa.me/573046336897" target="_blank" class="footer-social-btn" title="WhatsApp">💬</a>
+        <a href="https://www.facebook.com/profile.php?id=100068576653614" target="_blank" class="footer-social-btn footer-social-fb" title="Facebook">f</a>
+        <a href="mailto:hola@ubicuos.co" class="footer-social-btn" title="Email">✉️</a>
+        <a href="https://www.instagram.com/rockandroad1988/" target="_blank" class="footer-social-btn footer-social-ig" title="Instagram">📸</a>
+      </div>
+      <a href="https://www.facebook.com/profile.php?id=100068576653614" target="_blank" class="footer-ceo" style="text-decoration:none;margin-top:24px">
+        <div class="footer-ceo-avatar">FL</div>
+        <div class="footer-ceo-info">
+          <div class="footer-ceo-name">Francisco Llinás Pisciotti</div>
+          <div class="footer-ceo-role">CEO & Founder · Ing. de Sistemas</div>
+        </div>
+      </a>
+    </div>
+    <!-- Servicios -->
+    <div class="footer-col-new">
+      <h5>Servicios</h5>
+      <ul>
+        <li><a href="#servicios">Sitios Educativos</a></li>
+        <li><a href="#servicios">Landing Negocios</a></li>
+        <li><a href="#servicios">Google Workspace</a></li>
+        <li><a href="#servicios">Matrículas Online</a></li>
+        <li><a href="#planes">Mantenimiento</a></li>
+      </ul>
+    </div>
+    <!-- Planes -->
+    <div class="footer-col-new">
+      <h5>Planes</h5>
+      <ul>
+        <li><a href="#planes">Ministar — desde $700K</a></li>
+        <li><a href="#planes">Pro — Consultar</a></li>
+        <li><a href="#planes">Enterprise — desde $2M</a></li>
+        <li><a href="#planes">Mantenimiento $60K/mes</a></li>
+      </ul>
+    </div>
+    <!-- Empresa -->
+    <div class="footer-col-new">
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#portafolio">Portafolio</a></li>
+    <li><a href="#why">Nosotros</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#testimonios">Clientes</a></li>
+        <li><a href="#cta">Solicitar Demo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom-new">
+    <div class="footer-copy-new">© 2021–2026 UBICUOS · Todos los derechos reservados.</div>
+    <div class="footer-made-new">Hecho con ❤️ en <span>Sabanalarga, Atlántico</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  // ─── Cursor glow ───
+  const glow=document.getElementById('cursorGlow');
+  if(glow){
+    let glowRaf=null;
+    document.addEventListener('mousemove',e=>{
+      if(glowRaf)cancelAnimationFrame(glowRaf);
+      glowRaf=requestAnimationFrame(()=>{
+        glow.style.left=e.clientX+'px';
+        glow.style.top=e.clientY+'px';
+        glowRaf=null;
+      });
+    });
+  }
+
+  // ─── Nav scroll ───
+  const navEl=document.getElementById('nav');
+  if(navEl){
+    let scrollRaf=null;
+    window.addEventListener('scroll',()=>{
+      if(scrollRaf)cancelAnimationFrame(scrollRaf);
+      scrollRaf=requestAnimationFrame(()=>{
+        navEl.classList.toggle('scrolled',window.scrollY>60);
+        scrollRaf=null;
+      });
+    });
+  }
+
+  // ─── Scroll reveal ───
+  const revealEls=document.querySelectorAll('.reveal');
+  if(revealEls.length){
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
+      });
+    },{threshold:.12});
+    revealEls.forEach(el=>io.observe(el));
+  }
+
+  // ─── Animated counters ───
+  function animateCounter(el,target,prefix,suffix){
+    const duration=1800;
+    const start=performance.now();
+    let rafId=null;
+    const update=now=>{
+      const progress=Math.min((now-start)/duration,1);
+      const ease=1-Math.pow(1-progress,4);
+      const val=Math.floor(ease*target);
+      try{el.innerHTML=(prefix||'')+val+(suffix||'');}catch(e){/* safe fallback */}
+      if(progress<1){rafId=requestAnimationFrame(update);}
+    };
+    rafId=requestAnimationFrame(update);
+  }
+  const counterEls=document.querySelectorAll('.stat-num[data-target]');
+  if(counterEls.length){
+    const counterIO=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const el=e.target;
+          const target=parseInt(el.dataset.target);
+          if(isNaN(target))return;
+          const prefix=el.dataset.prefix||'';
+          const inner=el.innerHTML;
+          const suffix=inner.match(/<span>(.*?)<\/span>/)?.[1]||'';
+          animateCounter(el,target,prefix,suffix?`<span>${suffix}</span>`:'');
+          counterIO.unobserve(el);
+        }
+      });
+    },{threshold:.5});
+    counterEls.forEach(el=>counterIO.observe(el));
+  }
+
+  // ─── Smooth anchor ───
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const href=a.getAttribute('href');
+      if(!href||href==='#')return;
+      const target=document.querySelector(href);
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth'});
+        if(typeof closeMobileMenu==='function')closeMobileMenu();
+      }
+    });
+  });
+
+  // ─── Hamburger menu ───
+  const hamburger=document.getElementById('hamburger');
+  const mobileMenu=document.getElementById('mobileMenu');
+
+  if(hamburger&&mobileMenu){
+    window.openMobileMenu=function(){
+      hamburger.classList.add('open');
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded','true');
+      hamburger.setAttribute('aria-label','Cerrar menú');
+      document.body.style.overflow='hidden';
+    };
+    window.closeMobileMenu=function(){
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded','false');
+      hamburger.setAttribute('aria-label','Abrir menú');
+      document.body.style.overflow='';
+    };
+
+    hamburger.addEventListener('click',()=>{
+      if(mobileMenu.classList.contains('open')){closeMobileMenu();}
+      else{openMobileMenu();}
+    });
+  }
+
+  // ─── Close on ESC ───
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&typeof closeMobileMenu==='function')closeMobileMenu();
+  });
+})();
+</script>
+</body>
+</html>

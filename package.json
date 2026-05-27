@@ -1,0 +1,16 @@
+{
+  "name": "ubicuos",
+  "version": "1.0.0",
+  "description": "Sitio corporativo UBICUOS — Transformación digital para instituciones educativas y negocios",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["ubicuos", "transformacion-digital", "sabanalarga", "atlantico"],
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
